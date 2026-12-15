@@ -6,6 +6,621 @@
     <title>[IIDB262] 박서진 202320262</title>
     <link rel="stylesheet" href="./style/reset.css" />
     <link rel="stylesheet" href="./style/style.css" />
+    <script defer src="js/main.js"></script>
   </head>
-  <body></body>
+  <body>
+    <div class="app">
+      <!-- 공통 헤더 -->
+      <header class="header">
+        <div class="top-progress" aria-hidden="true"></div>
+
+        <div class="logo" aria-label="Spotify">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <mask id="logo-waves">
+                <circle cx="32" cy="32" r="31.6" fill="white" />
+                <g fill="none" stroke="black" stroke-linecap="round">
+                  <path d="M12 22 Q33 15 53 25" stroke-width="5.8" />
+                  <path d="M14 32 Q32 26 49 35" stroke-width="4.9" />
+                  <path d="M16 41 Q32 36 46 44" stroke-width="4" />
+                </g>
+              </mask>
+            </defs>
+            <rect width="64" height="64" fill="white" mask="url(#logo-waves)" />
+          </svg>
+          <span>Spotify</span>
+        </div>
+
+        <button
+          type="button"
+          class="burger glass"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="drawer"
+        >
+          <i></i><i></i><i></i>
+        </button>
+      </header>
+
+      <!-- 데스크톱 왼쪽 영역 -->
+      <div class="desktop-content">
+        <nav class="navigation" aria-label="연말결산 메뉴">
+          <button type="button" class="menu-item active" data-index="0">
+            당신의 최애 아티스트
+          </button>
+          <button type="button" class="menu-item" data-index="1">
+            당신의 최애 앨범
+          </button>
+          <button type="button" class="menu-item" data-index="2">
+            국내 최다 스트리밍 아티스트
+          </button>
+          <button type="button" class="menu-item" data-index="3">
+            국내 최다 스트리밍 앨범
+          </button>
+        </nav>
+
+        <h1 class="main-title title-text">
+          <span>2026</span>
+          <span>WRAPPED</span>
+          <span>연말결산</span>
+        </h1>
+      </div>
+
+      <main class="slides" aria-label="2026 연말결산">
+        <!-- =========================================
+           01. fromis_9 / 당신의 최애 아티스트
+           이미지 경로는 아래 img에서 변경
+           ========================================= -->
+        <section
+          class="slide fromis artist active"
+          aria-label="당신의 최애 아티스트"
+        >
+          <div class="background-layer" aria-hidden="true"></div>
+
+          <!-- 768px / 500px용 타이틀 -->
+          <div class="responsive-title" aria-hidden="true">
+            <div class="title-text">
+              <span>2026</span>
+              <span>WRAPPED</span>
+              <span>연말결산</span>
+            </div>
+            <p>당신의 최애 아티스트</p>
+          </div>
+
+          <div class="card">
+            <!-- 사진은 한 번만 넣으면 상세 화면에도 동일하게 적용 -->
+            <div class="photo-layer">
+              <div class="placeholder" aria-hidden="true">
+                <div class="record"></div>
+                <strong>fromis_9</strong>
+              </div>
+              <img
+                class="photo"
+                src="./images/fromis.jpg"
+                alt="프로미스나인 단체 사진"
+                draggable="false"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="open-card"
+              aria-label="fromis_9 상세 보기"
+              aria-expanded="false"
+              aria-controls="fromis-detail"
+            >
+              <span class="artist-name">fromis_9</span>
+            </button>
+
+            <div class="dark-layer"></div>
+
+            <button
+              type="button"
+              class="close-detail close glass"
+              aria-label="상세 화면 닫기"
+              tabindex="-1"
+            ></button>
+
+            <button
+              type="button"
+              class="show-info glass"
+              aria-label="상세 정보 표시"
+              tabindex="-1"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="23"
+                height="23"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M5 15l7-7 7 7" />
+              </svg>
+            </button>
+
+            <!-- 상세 정보 -->
+            <article
+              class="detail-content"
+              id="fromis-detail"
+              aria-labelledby="fromis-title"
+              tabindex="0"
+              inert
+            >
+              <h2 class="detail-title" id="fromis-title">fromis_9</h2>
+
+              <dl class="facts">
+                <div>
+                  <dt>출신</dt>
+                  <dd>Seoul, South Korea</dd>
+                </div>
+                <div>
+                  <dt>결성</dt>
+                  <dd>2017년 9월 29일</dd>
+                </div>
+                <div>
+                  <dt>장르</dt>
+                  <dd>K-POP</dd>
+                </div>
+              </dl>
+
+              <section class="description" id="fromis-info">
+                <h3>정보</h3>
+                <p>fromis_9은 어센드 엔터테인먼트 소속의 5인조 걸그룹입니다.</p>
+                <p>
+                  - 2017년 서바이벌 오디션 프로그램을 통해 최종 9인으로 데뷔
+                  멤버가 확정되었고, 2018년 ‘To. Heart’로 공식 데뷔했습니다.
+                </p>
+                <p>
+                  - 스페셜 싱글인 ‘Talk &amp; Talk’로 데뷔 이후 처음 음악방송
+                  1위와 음원차트 1위를 달성했습니다.
+                </p>
+                <p>
+                  - 2024년 12월 31일 플레디스 엔터테인먼트와 전속 계약이
+                  종료되면서 이새롬, 노지선, 이서연이 탈퇴하고, 2025년 3월 26일
+                  어센드 엔터테인먼트에서 5인조로 새롭게 출발했습니다.
+                </p>
+              </section>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================
+           02. STARBOY / 당신의 최애 앨범
+           이미지 경로는 아래 img에서 변경
+           ========================================= -->
+        <section
+          class="slide starboy album"
+          aria-label="당신의 최애 앨범"
+          inert
+        >
+          <div class="background-layer" aria-hidden="true"></div>
+
+          <!-- 768px / 500px용 타이틀 -->
+          <div class="responsive-title" aria-hidden="true">
+            <div class="title-text">
+              <span>2026</span>
+              <span>WRAPPED</span>
+              <span>연말결산</span>
+            </div>
+            <p>당신의 최애 앨범</p>
+          </div>
+
+          <div class="card">
+            <!-- 사진은 한 번만 넣으면 상세 화면에도 동일하게 적용 -->
+            <div class="photo-layer">
+              <div class="placeholder" aria-hidden="true">
+                <div class="record"></div>
+                <strong>STARBOY</strong>
+              </div>
+              <img
+                class="photo"
+                src="./images/starboy.jpg"
+                alt="The Weeknd STARBOY 앨범 커버"
+                draggable="false"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="open-card"
+              aria-label="STARBOY 상세 보기"
+              aria-expanded="false"
+              aria-controls="starboy-detail"
+            ></button>
+
+            <div class="dark-layer"></div>
+
+            <button
+              type="button"
+              class="close-detail close glass"
+              aria-label="상세 화면 닫기"
+              tabindex="-1"
+            ></button>
+
+            <button
+              type="button"
+              class="show-info glass"
+              aria-label="상세 정보 표시"
+              tabindex="-1"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="23"
+                height="23"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M5 15l7-7 7 7" />
+              </svg>
+            </button>
+
+            <!-- 상세 정보 -->
+            <article
+              class="detail-content"
+              id="starboy-detail"
+              aria-labelledby="starboy-title"
+              tabindex="0"
+              inert
+            >
+              <h2 class="detail-title" id="starboy-title">STARBOY</h2>
+
+              <dl class="facts">
+                <div>
+                  <dt>가수</dt>
+                  <dd>The Weeknd</dd>
+                </div>
+                <div>
+                  <dt>발매</dt>
+                  <dd>2016년</dd>
+                </div>
+                <div>
+                  <dt>장르</dt>
+                  <dd>R&amp;B 소울</dd>
+                </div>
+              </dl>
+
+              <section class="description" id="starboy-info">
+                <h3>정보</h3>
+                <p>
+                  얼터너티브 R&amp;B의 신기원을 연 마성의 매력남 위켄드.
+                  그래미를 비롯한 각종 시상식을 휩쓸며 팝계를 충격에 빠트렸던
+                  2집에 이어 1년 만에 또 한 번의 혁신을 예고하며 선보인 3집.
+                  프렌치 하우스의 거장 다프트펑크가 전혀 다른 스타일로 음반의
+                  시작과 끝을 장식한 ‘Starboy’와 ‘I Feel It Coming’을 비롯해
+                  켄드릭 라마, 퓨처, 라나 델 레이와의 멋진 호흡, 그만의 독보적
+                  감각을 확인할 수 있는 18곡이 수록되어 있다.
+                </p>
+              </section>
+
+              <!-- 수록곡: 이곳에서 직접 추가 및 수정 -->
+              <section class="track-section">
+                <h3>수록곡</h3>
+                <ol class="track-list" id="starboy-tracks">
+                  <li>Starboy (feat. Daft Punk)</li>
+                  <li>Party Monster</li>
+                  <li>False Alarm</li>
+                  <li>Reminder</li>
+                  <li>Rockin’</li>
+                  <li>Secrets</li>
+                  <li>True Colors</li>
+                  <li>Stargirl Interlude (feat. Lana Del Rey)</li>
+                  <li>Sidewalks (feat. Kendrick Lamar)</li>
+                  <li>Six Feet Under</li>
+                  <li>Love To Lay</li>
+                  <li>A Lonely Night</li>
+                  <li>Attention</li>
+                  <li>Ordinary Life</li>
+                  <li>Nothing Without You</li>
+                  <li>All I Know (feat. Future)</li>
+                  <li>Die For You</li>
+                  <li>I Feel It Coming (feat. Daft Punk)</li>
+                </ol>
+                <button
+                  type="button"
+                  class="all-button glass"
+                  aria-expanded="false"
+                  aria-controls="starboy-tracks starboy-info"
+                >
+                  <span class="more-label">전체 앨범 보기</span>
+                  <span class="less-label">접기</span>
+                </button>
+              </section>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================
+           03. BTS / 국내 최다 스트리밍 아티스트
+           이미지 경로는 아래 img에서 변경
+           ========================================= -->
+        <section
+          class="slide bts artist"
+          aria-label="국내 최다 스트리밍 아티스트"
+          inert
+        >
+          <div class="background-layer" aria-hidden="true"></div>
+
+          <!-- 768px / 500px용 타이틀 -->
+          <div class="responsive-title" aria-hidden="true">
+            <div class="title-text">
+              <span>2026</span>
+              <span>WRAPPED</span>
+              <span>연말결산</span>
+            </div>
+            <p>국내 최다 스트리밍 아티스트</p>
+          </div>
+
+          <div class="card">
+            <!-- 사진은 한 번만 넣으면 상세 화면에도 동일하게 적용 -->
+            <div class="photo-layer">
+              <div class="placeholder" aria-hidden="true">
+                <div class="record"></div>
+                <strong>BTS</strong>
+              </div>
+              <img
+                class="photo"
+                src="./images/bts.jpg"
+                alt="방탄소년단 단체 사진"
+                draggable="false"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="open-card"
+              aria-label="BTS 상세 보기"
+              aria-expanded="false"
+              aria-controls="bts-detail"
+            >
+              <span class="artist-name">BTS</span>
+            </button>
+
+            <div class="dark-layer"></div>
+
+            <button
+              type="button"
+              class="close-detail close glass"
+              aria-label="상세 화면 닫기"
+              tabindex="-1"
+            ></button>
+
+            <button
+              type="button"
+              class="show-info glass"
+              aria-label="상세 정보 표시"
+              tabindex="-1"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="23"
+                height="23"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M5 15l7-7 7 7" />
+              </svg>
+            </button>
+
+            <!-- 상세 정보 -->
+            <article
+              class="detail-content"
+              id="bts-detail"
+              aria-labelledby="bts-title"
+              tabindex="0"
+              inert
+            >
+              <h2 class="detail-title" id="bts-title">BTS</h2>
+
+              <dl class="facts">
+                <div>
+                  <dt>출신</dt>
+                  <dd>Seoul, South Korea</dd>
+                </div>
+                <div>
+                  <dt>결성</dt>
+                  <dd>2013년 6월 13일</dd>
+                </div>
+                <div>
+                  <dt>장르</dt>
+                  <dd>K-POP</dd>
+                </div>
+              </dl>
+
+              <section class="description" id="bts-info">
+                <h3>정보</h3>
+                <p>
+                  방탄소년단(BTS)은 RM, 진, 슈가, 제이홉, 지민, 뷔, 정국으로
+                  구성된 대한민국의 7인조 그룹입니다. 2013년 데뷔해 힙합을
+                  바탕으로 팝, R&amp;B 등 다양한 장르의 음악을 선보여 왔으며,
+                  멤버들이 작사와 작곡에도 참여합니다.
+                </p>
+                <p>
+                  청춘과 성장, 꿈, 자기애처럼 많은 사람이 공감할 수 있는
+                  이야기를 음악과 무대에 담아 전 세계 팬들의 사랑을 받고
+                  있습니다. ‘Dynamite’, ‘Butter’, ‘작은 것들을 위한 시 (Boy With
+                  Luv)’ 등 여러 곡이 글로벌 차트에서 주목받았고, K팝의 세계적인
+                  확산을 이끌어 온 그룹입니다.
+                </p>
+              </section>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================
+           04. ARIRANG / 국내 최다 스트리밍 앨범
+           이미지 경로는 아래 img에서 변경
+           ========================================= -->
+        <section
+          class="slide arirang album"
+          aria-label="국내 최다 스트리밍 앨범"
+          inert
+        >
+          <div class="background-layer" aria-hidden="true"></div>
+
+          <!-- 768px / 500px용 타이틀 -->
+          <div class="responsive-title" aria-hidden="true">
+            <div class="title-text">
+              <span>2026</span>
+              <span>WRAPPED</span>
+              <span>연말결산</span>
+            </div>
+            <p>국내 최다 스트리밍 앨범</p>
+          </div>
+
+          <div class="card">
+            <!-- 사진은 한 번만 넣으면 상세 화면에도 동일하게 적용 -->
+            <div class="photo-layer">
+              <div class="placeholder" aria-hidden="true">
+                <div class="record"></div>
+                <strong>ARIRANG</strong>
+              </div>
+              <img
+                class="photo"
+                src="./images/arirang.jpg"
+                alt="BTS ARIRANG 앨범 이미지"
+                draggable="false"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="open-card"
+              aria-label="ARIRANG 상세 보기"
+              aria-expanded="false"
+              aria-controls="arirang-detail"
+            ></button>
+
+            <div class="dark-layer"></div>
+
+            <button
+              type="button"
+              class="close-detail close glass"
+              aria-label="상세 화면 닫기"
+              tabindex="-1"
+            ></button>
+
+            <button
+              type="button"
+              class="show-info glass"
+              aria-label="상세 정보 표시"
+              tabindex="-1"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="23"
+                height="23"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M5 15l7-7 7 7" />
+              </svg>
+            </button>
+
+            <!-- 상세 정보 -->
+            <article
+              class="detail-content"
+              id="arirang-detail"
+              aria-labelledby="arirang-title"
+              tabindex="0"
+              inert
+            >
+              <h2 class="detail-title" id="arirang-title">ARIRANG</h2>
+
+              <dl class="facts">
+                <div>
+                  <dt>가수</dt>
+                  <dd>B T S</dd>
+                </div>
+                <div>
+                  <dt>발매</dt>
+                  <dd>2026년</dd>
+                </div>
+                <div>
+                  <dt>장르</dt>
+                  <dd>팝</dd>
+                </div>
+              </dl>
+
+              <section class="description" id="arirang-info">
+                <h3>정보</h3>
+                <p>
+                  담담하면서도 신비로운 분위기의 타이틀곡 ‘SWIM’은 Lo-Fi 신스
+                  위를 유영하듯 흘러가며, 세상의 속도에 맞춰가느라 지친 이들의
+                  마음을 다독입니다. ‘Hooligan’은 날 선 사운드와 냉소적인 웃음,
+                  정교한 래핑이 맞물리며 실험 정신을 유감없이 드러내고, ‘Merry
+                  Go Round’는 고통스러운 일상에서 벗어나고 싶은 감정을 쓸쓸한
+                  멜로디로 풀어내죠. 그러나 이 모든 실험 속에서도, 앨범의
+                  중심에는 여전히 BTS 멤버들이 있습니다.
+                </p>
+              </section>
+
+              <!-- 수록곡: 이곳에서 직접 추가 및 수정 -->
+              <section class="track-section">
+                <h3>수록곡</h3>
+                <ol class="track-list" id="arirang-tracks">
+                  <li>Body to Body</li>
+                  <li>Hooligan</li>
+                  <li>Aliens</li>
+                  <li>FYA</li>
+                  <li>2.0</li>
+                  <li>NO. 29</li>
+                  <li>SWIM</li>
+                  <li>Merry Go Round</li>
+                  <li>NORMAL</li>
+                  <li>Like Animals</li>
+                  <li>they don’t know ’bout us</li>
+                  <li>One More Night</li>
+                  <li>Please</li>
+                  <li>Into the Sun</li>
+                  <li>ARMYRANG</li>
+                  <li>ARMYRANG2</li>
+                </ol>
+                <button
+                  type="button"
+                  class="all-button glass"
+                  aria-expanded="false"
+                  aria-controls="arirang-tracks arirang-info"
+                >
+                  <span class="more-label">전체 앨범 보기</span>
+                  <span class="less-label">접기</span>
+                </button>
+              </section>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- 태블릿 / 모바일 메뉴 -->
+      <dialog class="drawer" id="drawer" aria-label="페이지 메뉴">
+        <button
+          type="button"
+          class="close-menu close glass"
+          aria-label="메뉴 닫기"
+          autofocus
+        ></button>
+
+        <nav class="drawer-navigation" aria-label="페이지 이동">
+          <button type="button" class="drawer-link active" data-index="0">
+            당신의 최애 아티스트
+          </button>
+          <button type="button" class="drawer-link" data-index="1">
+            당신의 최애 앨범
+          </button>
+          <button type="button" class="drawer-link" data-index="2">
+            국내 최다 스트리밍 아티스트
+          </button>
+          <button type="button" class="drawer-link" data-index="3">
+            국내 최다 스트리밍 앨범
+          </button>
+        </nav>
+      </dialog>
+
+      <!-- 이미지 임시 미리보기용 -->
+      <input type="file" id="preview-file" accept="image/*" hidden />
+    </div>
+  </body>
 </html>
