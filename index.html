@@ -10,7 +10,6 @@
   </head>
   <body>
     <div class="app">
-      <!-- 공통 헤더 -->
       <header class="header">
         <div class="top-progress" aria-hidden="true"></div>
 
@@ -42,7 +41,6 @@
         </button>
       </header>
 
-      <!-- 데스크톱 왼쪽 영역 -->
       <div class="desktop-content">
         <nav class="navigation" aria-label="연말결산 메뉴">
           <button type="button" class="menu-item active" data-index="0">
@@ -67,17 +65,11 @@
       </div>
 
       <main class="slides" aria-label="2026 연말결산">
-        <!-- =========================================
-           01. fromis_9 / 당신의 최애 아티스트
-           이미지 경로는 아래 img에서 변경
-           ========================================= -->
         <section
           class="slide fromis artist active"
           aria-label="당신의 최애 아티스트"
         >
           <div class="background-layer" aria-hidden="true"></div>
-
-          <!-- 768px / 500px용 타이틀 -->
           <div class="responsive-title" aria-hidden="true">
             <div class="title-text">
               <span>2026</span>
@@ -88,12 +80,7 @@
           </div>
 
           <div class="card">
-            <!-- 사진은 한 번만 넣으면 상세 화면에도 동일하게 적용 -->
             <div class="photo-layer">
-              <div class="placeholder" aria-hidden="true">
-                <div class="record"></div>
-                <strong>fromis_9</strong>
-              </div>
               <img
                 class="photo"
                 src="./images/fromis.jpg"
@@ -111,7 +98,7 @@
             >
               <span class="artist-name">fromis_9</span>
             </button>
-
+            <div class="scroll-hint" aria-hidden="true"><i></i></div>
             <div class="dark-layer"></div>
 
             <button
@@ -120,24 +107,6 @@
               aria-label="상세 화면 닫기"
               tabindex="-1"
             ></button>
-
-            <button
-              type="button"
-              class="show-info glass"
-              aria-label="상세 정보 표시"
-              tabindex="-1"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="23"
-                height="23"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <path d="M5 15l7-7 7 7" />
-              </svg>
-            </button>
 
             <!-- 상세 정보 -->
             <article
@@ -185,18 +154,12 @@
           </div>
         </section>
 
-        <!-- =========================================
-           02. STARBOY / 당신의 최애 앨범
-           이미지 경로는 아래 img에서 변경
-           ========================================= -->
         <section
           class="slide starboy album"
           aria-label="당신의 최애 앨범"
           inert
         >
           <div class="background-layer" aria-hidden="true"></div>
-
-          <!-- 768px / 500px용 타이틀 -->
           <div class="responsive-title" aria-hidden="true">
             <div class="title-text">
               <span>2026</span>
@@ -207,12 +170,7 @@
           </div>
 
           <div class="card">
-            <!-- 사진은 한 번만 넣으면 상세 화면에도 동일하게 적용 -->
             <div class="photo-layer">
-              <div class="placeholder" aria-hidden="true">
-                <div class="record"></div>
-                <strong>STARBOY</strong>
-              </div>
               <img
                 class="photo"
                 src="./images/starboy.jpg"
@@ -228,7 +186,7 @@
               aria-expanded="false"
               aria-controls="starboy-detail"
             ></button>
-
+            <div class="scroll-hint" aria-hidden="true"><i></i></div>
             <div class="dark-layer"></div>
 
             <button
@@ -237,24 +195,6 @@
               aria-label="상세 화면 닫기"
               tabindex="-1"
             ></button>
-
-            <button
-              type="button"
-              class="show-info glass"
-              aria-label="상세 정보 표시"
-              tabindex="-1"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="23"
-                height="23"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <path d="M5 15l7-7 7 7" />
-              </svg>
-            </button>
 
             <!-- 상세 정보 -->
             <article
@@ -294,7 +234,7 @@
                 </p>
               </section>
 
-              <!-- 수록곡: 이곳에서 직접 추가 및 수정 -->
+              <!-- 수록곡 -->
               <section class="track-section">
                 <h3>수록곡</h3>
                 <ol class="track-list" id="starboy-tracks">
@@ -331,18 +271,12 @@
           </div>
         </section>
 
-        <!-- =========================================
-           03. BTS / 국내 최다 스트리밍 아티스트
-           이미지 경로는 아래 img에서 변경
-           ========================================= -->
         <section
           class="slide bts artist"
           aria-label="국내 최다 스트리밍 아티스트"
           inert
         >
           <div class="background-layer" aria-hidden="true"></div>
-
-          <!-- 768px / 500px용 타이틀 -->
           <div class="responsive-title" aria-hidden="true">
             <div class="title-text">
               <span>2026</span>
@@ -353,12 +287,7 @@
           </div>
 
           <div class="card">
-            <!-- 사진은 한 번만 넣으면 상세 화면에도 동일하게 적용 -->
             <div class="photo-layer">
-              <div class="placeholder" aria-hidden="true">
-                <div class="record"></div>
-                <strong>BTS</strong>
-              </div>
               <img
                 class="photo"
                 src="./images/bts.jpg"
@@ -376,7 +305,7 @@
             >
               <span class="artist-name">BTS</span>
             </button>
-
+            <div class="scroll-hint" aria-hidden="true"><i></i></div>
             <div class="dark-layer"></div>
 
             <button
@@ -385,24 +314,6 @@
               aria-label="상세 화면 닫기"
               tabindex="-1"
             ></button>
-
-            <button
-              type="button"
-              class="show-info glass"
-              aria-label="상세 정보 표시"
-              tabindex="-1"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="23"
-                height="23"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <path d="M5 15l7-7 7 7" />
-              </svg>
-            </button>
 
             <!-- 상세 정보 -->
             <article
@@ -449,18 +360,12 @@
           </div>
         </section>
 
-        <!-- =========================================
-           04. ARIRANG / 국내 최다 스트리밍 앨범
-           이미지 경로는 아래 img에서 변경
-           ========================================= -->
         <section
           class="slide arirang album"
           aria-label="국내 최다 스트리밍 앨범"
           inert
         >
           <div class="background-layer" aria-hidden="true"></div>
-
-          <!-- 768px / 500px용 타이틀 -->
           <div class="responsive-title" aria-hidden="true">
             <div class="title-text">
               <span>2026</span>
@@ -471,12 +376,7 @@
           </div>
 
           <div class="card">
-            <!-- 사진은 한 번만 넣으면 상세 화면에도 동일하게 적용 -->
             <div class="photo-layer">
-              <div class="placeholder" aria-hidden="true">
-                <div class="record"></div>
-                <strong>ARIRANG</strong>
-              </div>
               <img
                 class="photo"
                 src="./images/arirang.jpg"
@@ -492,7 +392,7 @@
               aria-expanded="false"
               aria-controls="arirang-detail"
             ></button>
-
+            <div class="scroll-hint" aria-hidden="true"><i></i></div>
             <div class="dark-layer"></div>
 
             <button
@@ -501,24 +401,6 @@
               aria-label="상세 화면 닫기"
               tabindex="-1"
             ></button>
-
-            <button
-              type="button"
-              class="show-info glass"
-              aria-label="상세 정보 표시"
-              tabindex="-1"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="23"
-                height="23"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <path d="M5 15l7-7 7 7" />
-              </svg>
-            </button>
 
             <!-- 상세 정보 -->
             <article
@@ -558,7 +440,7 @@
                 </p>
               </section>
 
-              <!-- 수록곡: 이곳에서 직접 추가 및 수정 -->
+              <!-- 수록곡-->
               <section class="track-section">
                 <h3>수록곡</h3>
                 <ol class="track-list" id="arirang-tracks">
@@ -618,9 +500,6 @@
           </button>
         </nav>
       </dialog>
-
-      <!-- 이미지 임시 미리보기용 -->
-      <input type="file" id="preview-file" accept="image/*" hidden />
     </div>
   </body>
 </html>

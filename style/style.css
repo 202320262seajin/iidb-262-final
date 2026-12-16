@@ -44,11 +44,15 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+::selection {
+  background: var(--cream);
+  color: #161616;
+}
+
 .app {
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: 100vh;
   height: 100dvh;
   overflow: hidden;
 }
@@ -61,6 +65,7 @@ button {
   pointer-events: none;
 }
 
+/* 슬라이드별 진행 바 색 */
 .app:has(.starboy.active) {
   --bar: #580008;
 }
@@ -71,12 +76,7 @@ button {
   --bar: #400900;
 }
 
-::selection {
-  background: var(--cream);
-  color: #161616;
-}
-
-/* 02. 페이지별 그라데이션 배경 ---------------------- */
+/* 01. 배경 그라데이션 ------------------------------ */
 
 .background-layer {
   z-index: 0;
@@ -96,13 +96,13 @@ button {
   position: absolute;
   inset: -14%;
   background: var(--paint);
-  animation: flow 17s ease-in-out infinite alternate;
+  animation: flow 4s ease-in-out infinite alternate;
 }
 
 .background-layer::after {
   background: var(--light);
   opacity: 0.77;
-  animation: flow-two 21s ease-in-out infinite alternate;
+  animation: flow-two 6s ease-in-out infinite alternate;
 }
 
 .slide:not(.active) .background-layer::before,
@@ -110,42 +110,41 @@ button {
   animation-play-state: paused;
 }
 
-/* 01. fromis_9 */
 .fromis {
   --base: #00b647;
   --paint:
     radial-gradient(ellipse 42% 37% at 41% 10%, #76ff94, transparent),
     radial-gradient(ellipse 31% 42% at 11% 29%, #005e32, transparent),
-    radial-gradient(ellipse 33% 36% at 55% 34%, #00e922, transparent),
+    radial-gradient(ellipse 33% 36% at 55% 34%, #009016, transparent),
     radial-gradient(ellipse 43% 42% at 25% 91%, #14bda7, transparent),
     radial-gradient(ellipse 29% 49% at 92% 43%, #a3b749, transparent),
-    linear-gradient(142deg, #005a37, #00ba40 50%, #00a02c);
+    linear-gradient(142deg, #005a37, #007629 50%, #00a02c);
   --light:
     radial-gradient(ellipse 39% 28% at 37% 12%, #73ff92, transparent),
     radial-gradient(ellipse 36% 28% at 87% 7%, #3effcf, transparent),
-    radial-gradient(ellipse 46% 28% at 25% 68%, #36cb7a, transparent),
-    radial-gradient(ellipse 29% 30% at 62% 90%, #55ffab, transparent);
+    radial-gradient(ellipse 46% 28% at 25% 68%, #146d3c, transparent),
+    radial-gradient(ellipse 29% 30% at 62% 90%, #2e7e56, transparent);
 }
 
-/* 02. STARBOY */
 .starboy {
   --base: #fa0037;
+  --pos: center top;
   --paint:
     radial-gradient(ellipse 48% 37% at 63% 9%, #ffe58a, transparent),
     radial-gradient(ellipse 35% 37% at 36% 91%, #fff4ad, transparent),
     radial-gradient(ellipse 34% 28% at 36% 54%, #b50000, transparent),
     radial-gradient(ellipse 27% 39% at 93% 36%, #ffd12d, transparent),
     radial-gradient(ellipse 40% 32% at 34% 27%, #ff402d, transparent),
-    linear-gradient(132deg, #92001d, #ec0069 43%, #ff001d 78%);
+    linear-gradient(132deg, #680216, #ec0069 43%, #ff001d 78%);
   --light:
     radial-gradient(ellipse 37% 29% at 64% 24%, #ffc7e0, transparent),
     radial-gradient(ellipse 38% 28% at 42% 88%, #fff2a9, transparent),
     radial-gradient(ellipse 34% 31% at 5% 82%, #ff385a, transparent);
 }
 
-/* 03. BTS */
 .bts {
   --base: #0745ff;
+  --pos: 50% 30%;
   --paint:
     radial-gradient(ellipse 36% 43% at 64% 35%, #24ffff, transparent),
     radial-gradient(ellipse 30% 35% at 8% 29%, #3900ed, transparent),
@@ -159,9 +158,9 @@ button {
     radial-gradient(ellipse 32% 33% at 94% 62%, #2900ff, transparent);
 }
 
-/* 04. ARIRANG */
 .arirang {
   --base: #de4800;
+  --pos: 50% 30%;
   --paint:
     radial-gradient(ellipse 38% 35% at 8% 7%, #ffdf9d, transparent),
     radial-gradient(ellipse 30% 42% at 54% 7%, #300000, transparent),
@@ -178,13 +177,13 @@ button {
 
 @keyframes flow {
   0% {
-    transform: translate(-1%, -1%) rotate(-1deg) scale(1.02);
+    transform: translate(-5%, -5%) rotate(-5deg) scale(1.08);
   }
   50% {
-    transform: translate(4%, 3%) rotate(5deg) scale(1.08);
+    transform: translate(8%, 6%) rotate(10deg) scale(1.2);
   }
   100% {
-    transform: translate(-4%, 4%) rotate(-5deg) scale(1.09);
+    transform: translate(-10%, 10%) rotate(-10deg) scale(1.2);
   }
 }
 
@@ -193,11 +192,11 @@ button {
     transform: translate(0, 0) rotate(0);
   }
   to {
-    transform: translate(5%, -5%) rotate(11deg) scale(1.12);
+    transform: translate(8%, -8%) rotate(12deg) scale(1.12);
   }
 }
 
-/* 03. HEADER / NAVIGATION -------------------------- */
+/* 02. HEADER / NAVIGATION -------------------------- */
 
 .header {
   position: absolute;
@@ -275,14 +274,14 @@ button {
   font-weight: 900;
 }
 
-/* 진행 바의 최대 길이 = 메뉴 글자 너비 */
+/* 진행 바 */
 .menu-item::after,
 .top-progress::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.27em;
+  bottom: 0;
   height: clamp(3px, 0.42vw, 7px);
   border-radius: 100px;
   background: var(--bar);
@@ -326,7 +325,7 @@ button {
   pointer-events: none;
 }
 
-/* 04. IMAGE CARDS ---------------------------------- */
+/* 03. IMAGE CARDS ---------------------------------- */
 
 .card {
   position: absolute;
@@ -338,7 +337,6 @@ button {
   overflow: hidden;
   isolation: isolate;
   border-radius: var(--radius);
-  background: #181818;
   box-shadow: 3px 5px 12px #0004;
   opacity: 0;
   transform: translate(6%, -48%) scale(0.95);
@@ -354,29 +352,29 @@ button {
 }
 
 .fromis .card {
-  --card-width: min(48.3vw, 67.9dvh);
-  --card-height: min(61.92vw, 87.05dvh);
+  --card-width: max(min(48.3vw, 67.9dvh), 420px);
+  --card-height: max(min(61.92vw, 87.05dvh), 538px);
   --card-right: 2.95%;
   --card-top: 50.3%;
 }
 
 .starboy .card {
-  --card-width: min(50.15vw, 82dvh);
-  --card-height: min(50.15vw, 82dvh);
+  --card-width: max(min(50.15vw, 82dvh), 430px);
+  --card-height: max(min(50.15vw, 82dvh), 430px);
   --card-right: 2.4%;
   --card-top: 49.5%;
 }
 
 .bts .card {
-  --card-width: min(43.5vw, 61.1dvh);
-  --card-height: min(59.2vw, 83.16dvh);
+  --card-width: max(min(43.5vw, 61.1dvh), 380px);
+  --card-height: max(min(59.2vw, 83.16dvh), 517px);
   --card-right: 2.55%;
   --card-top: 51.3%;
 }
 
 .arirang .card {
-  --card-width: min(50.15vw, 78dvh);
-  --card-height: min(53.41vw, 83.08dvh);
+  --card-width: max(min(50.15vw, 78dvh), 430px);
+  --card-height: max(min(53.41vw, 83.08dvh), 458px);
   --card-right: 2.4%;
   --card-top: 49.5%;
 }
@@ -413,20 +411,7 @@ button {
 
 .photo {
   object-fit: cover;
-  object-position: center;
-}
-
-.fromis .photo {
-  object-position: 50% 50%;
-}
-.starboy .photo {
-  object-position: 50% 50%;
-}
-.bts .photo {
-  object-position: 50% 45%;
-}
-.arirang .photo {
-  object-position: 50% 50%;
+  object-position: var(--pos, center);
 }
 
 .open-card {
@@ -453,50 +438,7 @@ button {
   color: white;
 }
 
-/* 사진 파일이 없을 때만 보이는 임시 레코드 그래픽 */
-.placeholder {
-  background: var(--paint);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.record {
-  position: absolute;
-  width: 118%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(
-      circle,
-      #111 0 2%,
-      var(--base) 2.3% 18%,
-      #111 18.2% 19%,
-      transparent 19%
-    ),
-    repeating-radial-gradient(circle, #121216 0 2px, #33333c 3px, #111114 5px);
-  box-shadow: 0 30px 90px #0008;
-  transform: translate(15%, 7%);
-}
-
-.placeholder strong {
-  position: relative;
-  font-size: clamp(30px, 6vw, 110px);
-  font-weight: 950;
-  letter-spacing: -0.06em;
-  transform: rotate(-9deg);
-  text-shadow: 0 4px 16px #0007;
-}
-
-.artist .placeholder strong {
-  display: none;
-}
-
-.photo-layer.loaded .placeholder {
-  display: none;
-}
-
-/* 05. TOUCH / 상세 화면 ----------------------------- */
+/* 04. 상세 화면 ------------------------------------ */
 
 .slide.active.open .card {
   z-index: 7;
@@ -626,7 +568,7 @@ button {
   margin-top: 1.65em;
 }
 
-/* 06. ALBUM / 앨범 상세 화면 ------------------------ */
+/* 05. 앨범 상세 ------------------------------------ */
 
 .album .detail-content {
   padding-top: 17.7dvh;
@@ -672,7 +614,7 @@ button {
   display: inline;
 }
 
-/* 07. GLASS / BURGER -------------------------------- */
+/* 06. GLASS / 버튼 / 드로어 ------------------------- */
 
 .glass {
   background: linear-gradient(145deg, #ffffff2b, #ffffff13);
@@ -718,8 +660,7 @@ button {
   transform: rotate(-45deg);
 }
 
-.close-detail,
-.show-info {
+.close-detail {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
@@ -729,24 +670,85 @@ button {
     scale 0.35s;
 }
 
-.open .close-detail,
-.open:not(.reading) .show-info {
+.open .close-detail {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
 }
 
-.show-info {
+/* 스크롤 유도 애니메이션 (우측 캡슐 + 내려가는 공) */
+.scroll-hint {
   position: absolute;
-  bottom: 4%;
-  left: 50%;
-  translate: -50% 0;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
   z-index: 4;
-  color: white;
+  right: clamp(18px, 2.4vw, 40px);
+  top: 50%;
+  translate: 0 -50%;
+  width: clamp(26px, 2.2vw, 40px);
+  aspect-ratio: 1 / 4;
+  border: 2px solid white;
+  border-radius: 999px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s,
+    visibility 0.35s;
+}
+
+/* 공 */
+.scroll-hint i {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #dcdcdc;
+}
+
+.open:not(.reading) .scroll-hint {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0.7s;
+}
+
+.open:not(.reading) .scroll-hint i {
+  animation: scroll-hint 2.4s infinite 0.7s;
+}
+
+@keyframes scroll-hint {
+  0% {
+    transform: translateY(300%);
+    opacity: 0;
+  }
+  8% {
+    transform: translateY(300%);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  60% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  95% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(300%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint i {
+    animation: none !important;
+    transform: translateY(150%);
+  }
 }
 
 .drawer {
@@ -821,7 +823,6 @@ button {
   transition: transform 0.35s var(--ease);
 }
 
-/* 마우스 환경에서만 호버 */
 @media (hover: hover) and (pointer: fine) {
   .menu-item:hover,
   .drawer-link:hover {
@@ -846,9 +847,7 @@ button {
   }
 }
 
-/* 08. RESPONSIVE ------------------------------------ */
-
-/* 1440px 이상 */
+/* 데스크톱 1440px 이상 */
 @media (min-width: 1440px) {
   :root {
     --small: clamp(28px, 1.944vw, 44px);
@@ -857,41 +856,15 @@ button {
   }
 }
 
-@media (min-width: 769px) {
+/* 데스크톱 801px 이상 */
+@media (min-width: 801px) {
   .detail-open .header {
     opacity: 0;
   }
 }
 
-/* 높이가 짧은 데스크톱 */
-@media (min-width: 769px) and (max-height: 850px) {
-  .detail-content {
-    padding-top: 14dvh;
-  }
-
-  .facts {
-    margin-top: 13dvh;
-  }
-  .description {
-    margin-top: 7dvh;
-  }
-  .album .detail-content {
-    padding-top: 10dvh;
-  }
-  .album .facts {
-    margin-top: 6dvh;
-  }
-  .album .description,
-  .track-section {
-    margin-top: 3.5dvh;
-  }
-}
-
-/* =================================================
-   TABLET 768px
-   ================================================= */
-
-@media (max-width: 768px) {
+/* TABLET 800px 이하 ---------------------------------- */
+@media (max-width: 800px) {
   :root {
     --left: 2.8vw;
     --title: clamp(46px, calc(23.6px + 4.48vw), 58px);
@@ -1056,13 +1029,12 @@ button {
 
   .track-list {
     grid-template-columns: 53% 47%;
-    grid-template-rows: repeat(6, auto);
     row-gap: 0.38em;
   }
 
-  /* 접혀 있을 때 시안과 같은 미리보기 개수 */
-  .album:not(.expanded) .track-list li:nth-child(n + 13),
-  .starboy:not(.expanded) .track-list li:nth-child(n + 11) {
+  /* 접혀 있을 때 미리보기 개수 */
+  .starboy:not(.expanded) .track-list li:nth-child(n + 11),
+  .arirang:not(.expanded) .track-list li:nth-child(n + 13) {
     display: none;
   }
 
@@ -1111,32 +1083,7 @@ button {
   }
 }
 
-@media (min-width: 501px) and (max-width: 768px) and (max-height: 810px) {
-  .responsive-title .title-text {
-    font-size: clamp(38px, 7vw, 53px);
-  }
-
-  .detail-content,
-  .album .detail-content {
-    padding-top: 11dvh;
-  }
-
-  .facts,
-  .album .facts {
-    margin-top: 7dvh;
-  }
-
-  .description,
-  .album .description,
-  .track-section {
-    margin-top: 4dvh;
-  }
-}
-
-/* =================================================
-   MOBILE 500px
-   ================================================= */
-
+/* MOBILE 500px 이하 ---------------------------------- */
 @media (max-width: 500px) {
   :root {
     --left: 3vw;
@@ -1153,10 +1100,12 @@ button {
   .logo {
     font-size: clamp(21px, 5.4vw, 27px);
   }
+
   .burger {
     width: 39px;
     height: 44px;
   }
+
   .top-progress {
     left: 2.8vw;
     right: 2.8vw;
@@ -1269,6 +1218,7 @@ button {
   .facts dd {
     line-height: 1.3;
   }
+
   .description {
     margin-top: 7dvh;
   }
@@ -1282,9 +1232,11 @@ button {
   .album .facts dd {
     font-size: 0.96em;
   }
+
   .album .description {
     margin-top: 5.6dvh;
   }
+
   .track-section {
     margin-top: 8dvh;
   }
@@ -1309,126 +1261,5 @@ button {
   .all-button {
     min-height: clamp(42px, 5.6dvh, 54px);
     margin-top: 10px;
-  }
-}
-
-@media (max-width: 500px) and (max-height: 760px) {
-  .detail-content,
-  .album .detail-content {
-    padding-top: 11dvh;
-    line-height: 1.65;
-  }
-
-  .artist .facts,
-  .album .facts {
-    margin-top: 5dvh;
-  }
-  .description,
-  .album .description,
-  .track-section {
-    margin-top: 4dvh;
-  }
-  .responsive-title .title-text {
-    font-size: min(9vw, 4.7dvh);
-  }
-}
-
-/* 가로 모드와 낮은 디스플레이 */
-@media (max-height: 520px) and (orientation: landscape) {
-  .navigation {
-    top: 19%;
-    height: 35%;
-  }
-  .menu-item {
-    font-size: 3.7dvh;
-  }
-  .menu-item.active {
-    font-size: 5.8dvh;
-  }
-  .main-title {
-    font-size: 9dvh;
-  }
-  .logo {
-    font-size: 5dvh;
-  }
-  .detail-content,
-  .album .detail-content {
-    padding-top: 66px;
-  }
-  .artist .facts,
-  .album .facts,
-  .description,
-  .album .description,
-  .track-section {
-    margin-top: 25px;
-  }
-}
-
-@media (max-width: 768px) and (max-height: 520px) and (orientation: landscape) {
-  .header {
-    top: 6%;
-    left: 4vw;
-    right: 53vw;
-  }
-  .burger {
-    width: 34px;
-    height: 36px;
-  }
-
-  .slide .card {
-    --card-width: 46vw;
-    --card-height: 89dvh;
-    --card-right: 3vw;
-    --card-top: 51.5%;
-  }
-
-  .responsive-title,
-  .album .responsive-title {
-    left: 4vw;
-    right: auto;
-    bottom: 9%;
-    top: auto;
-    display: block;
-  }
-
-  .responsive-title .title-text {
-    font-size: 8.5dvh;
-  }
-  .responsive-title .title-text span {
-    display: block;
-  }
-
-  .responsive-title p {
-    position: static;
-    font-size: 3.6dvh;
-    margin-top: 3dvh;
-    text-align: left;
-  }
-
-  .drawer-navigation {
-    padding-top: 22dvh;
-    gap: 6dvh;
-  }
-  .detail-open .header {
-    opacity: 0;
-  }
-
-  .slide.active.open .card {
-    top: 50%;
-    right: 4%;
-    width: 92%;
-    height: 92%;
-    border-radius: 25px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
